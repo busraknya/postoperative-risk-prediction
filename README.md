@@ -19,6 +19,10 @@ Rather than optimizing for maximum predictive performance, this work aims to:
 The dataset consists of post-operative patient records including vital signs, stability indicators, oxygen levels, and comfort scores.
 The target variable indicates whether a patient is considered safe or requires further admission.
 
+**Source:** downloaded from Kaggle.
+
+The raw data has 90 patient records. After cleaning, 88 records remain: 64 risky and 24 safe.
+
 The dataset is relatively small and class-imbalanced, with a higher proportion of risky cases.
 These characteristics were taken into account throughout model development and evaluation.
 
@@ -32,7 +36,7 @@ The following preprocessing steps were applied:
 - Ordinal categorical features were encoded based on clinical interpretation.
 - The target variable was converted into a binary format.
 
-No rows were removed after cleaning in order to preserve the original data distribution.
+Two records had a rare third label (`I`, only 2 cases). They were removed, so the target has two classes: risky (`A` → 1) and safe (`S` → 0). No other rows were removed.
 
 
 ## Modeling Approach
@@ -74,6 +78,23 @@ Given the clinical context, recall for the risky class was prioritized over over
 
 Cross-validation was used to assess model stability and reduce dependency on a single train-test split.
 
+
+
+## Results
+
+All three models use the same stratified 80/20 split (`random_state=42`) and give the safe class double weight (`class_weight={0: 2, 1: 1}`).
+The test set has **18 patients: 13 risky and 5 safe.**
+
+| Model | Risky recall | Risky precision | Risky F1 | Safe recall | Accuracy |
+|---|---|---|---|---|---|
+| Logistic Regression | 0.62 | 0.67 | 0.64 | 0.20 | 0.50 |
+| Decision Tree (max depth 3) | 0.31 | 0.57 | 0.40 | 0.40 | 0.33 |
+| **Random Forest** (200 trees, max depth 4) | **0.77** | **0.71** | **0.74** | 0.20 | **0.61** |
+
+- **Random Forest cross-validation:** 5-fold recall for the risky class on the training set was 0.85 on average (from 0.73 to 1.00).
+- **Most important features (Random Forest):** `bp_stbl`, `l_surf` and `l_bp`.
+- **Safe patients are hard to find:** every model finds only 1 or 2 of the 5 safe patients in the test set.
+- **Small test set:** one patient changes risky recall by about 0.08 and safe recall by 0.20. These numbers are a rough guide, not a final result.
 
 
 ## Limitations
