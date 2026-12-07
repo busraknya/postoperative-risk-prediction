@@ -19,7 +19,7 @@ Rather than optimizing for maximum predictive performance, this work aims to:
 The dataset consists of post-operative patient records including vital signs, stability indicators, oxygen levels, and comfort scores.
 The target variable indicates whether a patient is considered safe or requires further admission.
 
-**Source:** downloaded from Kaggle.
+**Source:** [Post Operative Patient Data](https://www.kaggle.com/datasets/amar09/post-operative-patient-data) on Kaggle (license: Community Data License Agreement – Sharing 1.0). The data was created by Sharon Summers (University of Kansas Medical Center) and Linda Woolery (University of Missouri) in 1993.
 
 The raw data has 90 patient records. After cleaning, 88 records remain: 64 risky and 24 safe.
 
